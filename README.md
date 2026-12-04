@@ -7,10 +7,11 @@ This repository implements the MoEJIT paper's predictor and scheduler for Megatr
 Use Python 3.12, NCCL-enabled PyTorch, and Megatron-Core 0.15.2 with eager `alltoall`, dropless `aux_loss` routing, TP/PP/CP of one, and activation recomputation disabled. From the repository root on each training host:
 
 ```bash
-git clone https://github.com/NetJIT-GitHub/NetJIT.git ../NetJIT
-git -C ../NetJIT checkout --detach 699ce3d149a3b239c6fffc85fc6829e9c6855730
-export PYTHONPATH="$PWD:$PWD/../NetJIT${PYTHONPATH:+:$PYTHONPATH}"
+git submodule update --init -- third_party/NetJIT
+export PYTHONPATH="$PWD:$PWD/third_party/NetJIT${PYTHONPATH:+:$PYTHONPATH}"
 ```
+
+The submodule pins the upstream [NetJIT predictor](https://github.com/NetJIT-GitHub/NetJIT/tree/699ce3d149a3b239c6fffc85fc6829e9c6855730/predictor). The MoEJIT core and its NetJIT runtime dependency contain 1,126 and 3,811 physical lines of Python, respectively (4,937 total). This count includes comments and blank lines and excludes upstream examples and trace data.
 
 ## Run
 

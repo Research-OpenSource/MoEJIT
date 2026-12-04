@@ -1,0 +1,3 @@
+[submodule "NetJIT"]
+	path = third_party/NetJIT
+	url = https://github.com/NetJIT-GitHub/NetJIT.git
